@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 512 512">
+<rect width="512" height="512"
+rx="100" fill="#030914"/>
+<circle cx="256" cy="235" r="155"
+fill="none" stroke="#00cfff"
+stroke-width="12"/>
+<circle cx="256" cy="235" r="100"
+fill="#07365a" stroke="#00cfff"
+stroke-width="8"/>
+<circle cx="256" cy="235" r="35"
+fill="#00dfff"/>
+<text x="256" y="445"
+fill="#00cfff" font-size="55"
+text-anchor="middle"
+font-family="Arial">JARVIS</text>
+</svg>
