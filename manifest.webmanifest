@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "JARVIS - Personal AI",
+  "short_name": "JARVIS",
+  "description": "Dein persönlicher KI-Assistent",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030914",
+  "theme_color": "#030914",
+  "icons": [
+    {
+      "src": "./icons/jarvis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

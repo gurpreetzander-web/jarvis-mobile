@@ -1,0 +1,373 @@
+<!DOCTYPE <link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent">>
+<<link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent"> lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js"></script>
+  <title><link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent"></title>
+</head>
+<body>
+	<h1><link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent"></h1>
+</body>
+</<link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent">>
+<!DOCTYPE <link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent">>
+<<link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent"> lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #030914;
+  color: #00cfff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 25px;
+}
+
+h1 {
+  letter-spacing: 9px;
+  font-size: 30px;
+  text-shadow: 0 0 20px #009dff;
+}
+
+.subtitle {
+  color: #648ba9;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.core {
+  width: 210px;
+  height: 210px;
+  border: 2px solid #00cfff;
+  border-radius: 50%;
+  margin: 55px auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 20px #007bff,
+    inset 0 0 30px #005b9c;
+  animation: pulse 3s infinite;
+}
+
+.core span {
+  font-size: 70px;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow:
+      0 0 45px #009dff,
+      inset 0 0 45px #005b9c;
+  }
+}
+
+button {
+  background: #062b49;
+  color: #00d9ff;
+  border: 1px solid #00bfff;
+  padding: 17px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 8px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #07527d;
+}
+
+#status {
+  color: #8bc9e9;
+  margin: 20px;
+  min-height: 20px;
+}
+
+#response {
+  color: white;
+  line-height: 1.6;
+  margin-top: 20px;
+  min-height: 55px;
+}
+
+.small {
+  font-size: 11px;
+  color: #52718a;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>J.A.R.V.I.S.</h1>
+
+  <div class="subtitle">
+    PERSONAL ARTIFICIAL INTELLIGENCE
+  </div>
+
+  <div class="core">
+    <span>◉</span>
+  </div>
+
+  <div id="status">
+    SYSTEM BEREIT
+  </div>
+
+  <button onclick="startListening()">
+    🎙 JARVIS AKTIVIEREN
+  </button>
+
+  <button onclick="stopListening()">
+    ■ STOP
+  </button>
+
+  <div id="response">
+    Guten Tag. Ich bin JARVIS.
+  </div>
+
+  <div class="small">
+    JARVIS MOBILE SYSTEM · VERSION 1.0
+  </div>
+
+</div>
+
+<script>
+
+const statusText = document.getElementById("status");
+const responseText = document.getElementById("response");
+
+let recognition = null;
+let listening = false;
+
+const synth = window.speechSynthesis;
+
+function speak(text) {
+  synth.cancel();
+
+  const message = new SpeechSynthesisUtterance(text);
+  message.lang = "de-DE";
+  message.rate = 1;
+  message.pitch = 0.9;
+
+  synth.speak(message);
+}
+
+function answer(text) {
+  responseText.textContent = text;
+  speak(text);
+}
+
+function startListening() {
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    statusText.textContent =
+      "Spracherkennung nicht verfügbar";
+
+    answer(
+      "Die Spracherkennung wird von diesem Browser nicht unterstützt."
+    );
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "de-DE";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    listening = true;
+    statusText.textContent = "ICH HÖRE ZU...";
+  };
+
+  recognition.onresult = (event) => {
+    const command =
+      event.results[0][0].transcript.toLowerCase();
+
+    statusText.textContent = "BEFEHL ERKANNT";
+
+    processCommand(command);
+  };
+
+  recognition.onerror = (event) => {
+    statusText.textContent =
+      "Sprachfehler: " + event.error;
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    if (statusText.textContent === "ICH HÖRE ZU...") {
+      statusText.textContent = "SYSTEM BEREIT";
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    statusText.textContent = "Bitte erneut versuchen.";
+  }
+}
+
+function stopListening() {
+  if (recognition && listening) {
+    recognition.stop();
+  }
+
+  synth.cancel();
+  statusText.textContent = "SYSTEM BEREIT";
+}
+
+function processCommand(command) {
+
+  console.log("Befehl:", command);
+
+  if (command.includes("hallo") ||
+      command.includes("guten tag")) {
+
+    answer("Guten Tag. Alle Systeme sind bereit.");
+  }
+
+  else if (command.includes("wie geht es dir")) {
+
+    answer("Danke der Nachfrage. Alle Systeme funktionieren.");
+  }
+
+  else if (
+  command.includes("uhrzeit") ||
+  command.includes("wie spät") ||
+  command.includes("wie spaet") ||
+  command.includes("wie viel uhr") ||
+  command.includes("wieviel uhr")
+) {
+
+  const time = new Date().toLocaleTimeString(
+    "de-DE",
+    {
+      hour: "2-digit",
+      minute: "2-digit"
+    }
+  );
+
+  answer("Es ist " + time + " Uhr.");
+  }
+
+  else if (command.includes("datum")) {
+
+    const date = new Date().toLocaleDateString("de-DE");
+
+    answer("Heute ist der " + date + ".");
+  }
+
+  else if (command.startsWith("merke dir")) {
+
+    const note = command.replace("merke dir", "").trim();
+
+    let memory = JSON.parse(
+      localStorage.getItem("jarvis_memory") || "[]"
+    );
+
+    memory.push(note);
+
+    localStorage.setItem(
+      "jarvis_memory",
+      JSON.stringify(memory)
+    );
+
+    answer("Information wurde in meinem Gedächtnis gespeichert.");
+  }
+
+  else if (command.includes("was weißt du")) {
+
+    const memory = JSON.parse(
+      localStorage.getItem("jarvis_memory") || "[]"
+    );
+
+    if (memory.length === 0) {
+      answer("Mein Gedächtnis ist momentan leer.");
+    } else {
+      answer("Ich habe gespeichert: " + memory.join(". "));
+    }
+  }
+
+  else if (command.includes("lösche mein gedächtnis")) {
+
+    localStorage.removeItem("jarvis_memory");
+
+    answer("Mein lokales Gedächtnis wurde gelöscht.");
+  }
+
+  else if (command.includes("hilfe")) {
+
+    answer(
+      "Du kannst mich nach der Uhrzeit und dem Datum fragen. " +
+      "Du kannst mir auch Informationen zum Merken geben."
+    );
+  }
+
+  else {
+
+    answer(
+      "Ich habe deinen Befehl verstanden, " +
+      "aber diese Funktion muss ich noch lernen."
+    );
+  }
+
+  statusText.textContent = "SYSTEM BEREIT";
+}
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("JARVIS offline bereit"))
+      .catch(error => console.error(
+        "Service Worker Fehler:", error
+      ));
+  });
+}
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("JARVIS offline bereit"))
+      .catch(error => console.error(
+        "Service Worker Fehler:", error
+      ));
+  });
+}
+
+</body>
+</<link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent">>
+J.A.R.V.I.S/
+│
+├── index.<link rel="manifest"       href="./manifest.webmanifest">  <meta name="theme-color"       content="#030914">  <meta name="mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-capable"       content="yes">  <meta name="apple-mobile-web-app-status-bar-style"       content="black-translucent">
+├── manifest.webmanifest
+├── sw.js
+│
+└── icons/
+    └── jarvis.svg
